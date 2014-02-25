@@ -6,19 +6,21 @@ import com.me.rocketbunny.actors.PipeCreator;
 
 
 public class CreatorScreen extends RocketBunnyScreen {
-	
+
 	PipeCreator piper;
-	
+
 	public CreatorScreen() {
 		super();
-		piper = new PipeCreator();
-		piper.addListener(new ClickListener() {
-			public void clicked(InputEvent event, float x, float y) {
-				piper.nextPipe();
+		this.piper = new PipeCreator();
+		this.piper.addListener(new ClickListener() {
+			@Override
+            public void clicked(InputEvent event, float x, float y) {
+				CreatorScreen.this.piper.nextPipe();
 				super.clicked(event, x, y);
 			}
 		});
-		stage.addActor(piper);
+		this.stage.addActor(this.piper);
 	}
-	
+
+
 }
