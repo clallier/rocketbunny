@@ -13,9 +13,20 @@ public class RocketBunny extends Game {
 
 	@Override
 	public void create() {
-		screen = new CreatorScreen();
+		screen = new StartScreen(this);
 		setScreen(screen);
 	}
+	
+	public void gotoPlayerScreen() {
+		//screen = new PlayerScreen(this);
+		setScreen(screen);
+	}
+	
+	public void gotoScoreScreen() {
+		//screen = new ScoreScreen(this);
+		setScreen(screen);
+	}
+	
 	
 	@Override
 	public void resume() {

@@ -9,8 +9,8 @@ public class CreatorScreen extends RocketBunnyScreen {
 	
 	PipeCreator piper;
 	
-	public CreatorScreen() {
-		super();
+	public CreatorScreen(RocketBunny game) {
+		super(game);
 		piper = new PipeCreator();
 		piper.addListener(new ClickListener() {
 			public void clicked(InputEvent event, float x, float y) {
