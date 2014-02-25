@@ -18,13 +18,15 @@ public class RocketBunnyScreen implements Screen {
 
 	@Override
 	public void resize(int width, int height) {
-		Vector2 size = Scaling.fit.apply(1280, 720, width, height);
+
+	    Vector2 size = Scaling.fit.apply(GV.screen_width, GV.screen_height, width, height);
 	    int viewportX = (int)(width - size.x) / 2;
 	    int viewportY = (int)(height - size.y) / 2;
 	    int viewportWidth = (int)size.x;
 	    int viewportHeight = (int)size.y;
 	    Gdx.gl.glViewport(viewportX, viewportY, viewportWidth, viewportHeight);
-	    stage.setViewport(1280, 720, true);
+	    stage.setViewport(GV.screen_width, GV.screen_height, true);
+	   	stage.getCamera().translate(-stage.getGutterWidth(), -stage.getGutterHeight(), 0);
 	}
 
 	@Override
