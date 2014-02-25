@@ -18,6 +18,7 @@ public class PipeCreator extends Actor {
 	int currentX;
     boolean falling = false;
     float TOP_START = 600;
+    public Bunny bunny;
 	//Sprite top, center, bottom;
 
 	public PipeCreator() {
@@ -95,7 +96,7 @@ public class PipeCreator extends Actor {
         for (Group g : this.pipes) {
             g.setX(g.getX() + GV.PIPE_SPEED);
             for (Actor p : g.getChildren()) {
-
+                this.check_collision(p, this.bunny);
             }
             if (g.getX() < -GV.screen_width - 100) {
                 this.remove();
@@ -122,4 +123,21 @@ public class PipeCreator extends Actor {
 		for(int i=0; i<40; ++i)
 			createPipeGroup();
 	}
+
+    private boolean check_collision(Actor pipe, Actor bunny) {
+        float Ax = pipe.getX();
+        float Ay = pipe.getY();
+        float Bx = pipe.getX() + pipe.getWidth();
+        float By = pipe.getY() + pipe.getHeight();
+
+        float Cx = bunny.getX();
+        float Cy = bunny.getY();
+        float Dx = bunny.getX() + bunny.getWidth();
+        float Dy = bunny.getY() + bunny.getHeight();
+
+        if (Bx > Cx && Ax < Dx && By > Cy && Ay < Dy) {
+            pipe.getX();
+        }
+        return true;
+    }
 }

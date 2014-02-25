@@ -35,6 +35,7 @@ public class PlayerScreen extends RocketBunnyScreen {
         super.render(delta);
         if (this.pipe_countdown == 0) {
             this.piper = new PipeCreator();
+            this.piper.bunny = this.bunny;
             this.stage.addActor(this.piper);
             this.pipe_countdown = GV.PIPE_FREQUENCY;
         }
