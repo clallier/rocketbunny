@@ -9,24 +9,24 @@ public class ScoreScreen extends RocketBunnyScreen {
 
 	TextActor score;
 	TextActor retry;
-	
+
 	public ScoreScreen(RocketBunny game) {
 		super(game);
-		
-		score = new TextActor("Score is over" + 9000, GV.screen_width/2-GV.k*2, GV.screen_height/2);
-		retry = new TextActor("touch to try again", GV.screen_width/2-GV.k*2, GV.screen_height/2-GV.k*2);
-		retry.setBounds(0, 0, GV.screen_width, GV.screen_height);
-		
-		retry.addListener(new ClickListener() {
+
+        this.score = new TextActor("Score is " + GV.score / 40, GV.screen_width / 2 - GV.k * 2, GV.screen_height / 2);
+		this.retry = new TextActor("touch to try again", GV.screen_width/2-GV.k*2, GV.screen_height/2-GV.k*2);
+		this.retry.setBounds(0, 0, GV.screen_width, GV.screen_height);
+        GV.score = 0;
+		this.retry.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
 				GV.screen.game.gotoPlayerScreen();
 				super.clicked(event, x, y);
 			}
 		});
-		
-		stage.addActor(score);
-		stage.addActor(retry);
+
+		this.stage.addActor(this.score);
+		this.stage.addActor(this.retry);
 	}
- 
+
 }

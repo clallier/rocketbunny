@@ -96,7 +96,8 @@ public class PipeCreator extends Actor {
             for (Actor p : g.getChildren()) {
                 this.check_collision(p, g);
             }
-            if (g.getX() < -GV.screen_width - 100) {
+            if (g.getX() + 80 < - GV.screen_width) {
+                GV.score++;
                 this.remove();
             }
         }

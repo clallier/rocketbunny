@@ -2,15 +2,14 @@ package com.me.rocketbunny.actors;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 
 public class Bunny extends Actor {
-    final float ACCELERATION_INCREMENT = 0.5f;
-    final float JUMP_ACCELERATION = -15;
+    final float ACCELERATION_INCREMENT = 0.3f;
+    final float JUMP_ACCELERATION = -10;
     final float PIPE_SPEED = -20;
     Texture bunnyTexture;
     public Sprite bunny;
