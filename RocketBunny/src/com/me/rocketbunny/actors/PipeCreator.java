@@ -36,7 +36,7 @@ public class PipeCreator extends Actor {
 
 		this.currentX = 0;
 		this.pipes = new Array<Group>();
-		for(int i=0; i<40; ++i)
+		for(int i=0; i<2; ++i)
 			createPipeGroup();
 
 
@@ -44,7 +44,7 @@ public class PipeCreator extends Actor {
 
 	public void createPipeGroup() {
 		Group group = new Group();
-		float holeSize = MathUtils.random(2, 10);
+		float holeSize = MathUtils.random(3, 10);
 		int begin = MathUtils.floor(6 - holeSize/2);
 		int end = MathUtils.floor(6 + holeSize/2);
 

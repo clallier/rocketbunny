@@ -13,7 +13,7 @@ public class ScoreScreen extends RocketBunnyScreen {
 	public ScoreScreen(RocketBunny game) {
 		super(game);
 
-        this.score = new TextActor("Score is " + GV.score / 40, GV.screen_width / 2 - GV.k * 2, GV.screen_height / 2);
+        this.score = new TextActor("Score is " + GV.score/2, GV.screen_width / 2 - GV.k * 2, GV.screen_height / 2);
 		this.retry = new TextActor("touch to try again", GV.screen_width/2-GV.k*2, GV.screen_height/2-GV.k*2);
 		this.retry.setBounds(0, 0, GV.screen_width, GV.screen_height);
         GV.score = 0;
