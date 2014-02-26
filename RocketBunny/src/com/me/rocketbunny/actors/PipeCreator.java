@@ -135,7 +135,7 @@ public class PipeCreator extends Actor {
         // Random rn = new Random();
         if (Math.random() > 0.9) {
             if ((Bx > Cx && Ax < Dx && By > Cy && Ay < Dy) || Dy < 0) {
-                pipe.getX();
+                GV.screen.game.gotoScoreScreen();
             }
         }
         return true;
