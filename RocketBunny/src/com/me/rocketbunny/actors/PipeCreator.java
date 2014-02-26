@@ -59,7 +59,7 @@ public class PipeCreator extends Actor {
 
 			// add top block
 			else if(i == begin) {
-				Image top = new Image(new PipeTop());
+                Image top = new Image(new PipeTop());
 				top.scaleBy(2);
 				group.addActor(top);
                 top.setPosition(GV.screen_width, (i + 1) * GV.k);
@@ -68,7 +68,7 @@ public class PipeCreator extends Actor {
 
 			// add center block
 			else if(last == true) {
-				Image center = new Image(new PipeCenter());
+                Image center = new Image(new PipeCenter());
 				center.scaleBy(2);
 				group.addActor(center);
                 center.setPosition(GV.screen_width, (i + 1) * GV.k);
@@ -76,14 +76,12 @@ public class PipeCreator extends Actor {
 
 			// add bottom block
 			else if(i > end && last == false) {
-				Image bottom = new Image(new PipeBottom());
+                Image bottom = new Image(new PipeBottom());
 				bottom.scaleBy(2);
 				group.addActor(bottom);
                 bottom.setPosition(GV.screen_width, (i + 1) * GV.k);
 				last = true;
 			}
-
-
 		}
 
 		group.setPosition(this.currentX, this.pipes.size*12*GV.k);
@@ -96,7 +94,7 @@ public class PipeCreator extends Actor {
         for (Group g : this.pipes) {
             g.setX(g.getX() + GV.PIPE_SPEED);
             for (Actor p : g.getChildren()) {
-                this.check_collision(p, this.bunny);
+                this.check_collision(p, g);
             }
             if (g.getX() < -GV.screen_width - 100) {
                 this.remove();
@@ -124,19 +122,21 @@ public class PipeCreator extends Actor {
 			createPipeGroup();
 	}
 
-    private boolean check_collision(Actor pipe, Actor bunny) {
-        float Ax = pipe.getX();
-        float Ay = pipe.getY();
-        float Bx = pipe.getX() + pipe.getWidth();
-        float By = pipe.getY() + pipe.getHeight();
+    private boolean check_collision(Actor pipe, Actor pipes) {
+        float Ax = pipe.getX() + pipes.getX() + 4;
+        float Ay = pipe.getY() + pipes.getY() + 4;
+        float Bx = pipe.getX() + pipes.getX() + 56;// pipe.getWidth();
+        float By = pipe.getY() + pipes.getY() + 56;// pipe.getHeight();
 
-        float Cx = bunny.getX();
-        float Cy = bunny.getY();
-        float Dx = bunny.getX() + bunny.getWidth();
-        float Dy = bunny.getY() + bunny.getHeight();
-
-        if (Bx > Cx && Ax < Dx && By > Cy && Ay < Dy) {
-            pipe.getX();
+        float Cx = GV.screen.bunny.bunny.getX() + 4;
+        float Cy = GV.screen.bunny.bunny.getY() + 4;
+        float Dx = GV.screen.bunny.bunny.getX() + 56; // GV.screen.bunny.bunny.getWidth();
+        float Dy = GV.screen.bunny.bunny.getY() + 56; // GV.screen.bunny.bunny.getHeight();
+        // Random rn = new Random();
+        if (Math.random() > 0.9) {
+            if ((Bx > Cx && Ax < Dx && By > Cy && Ay < Dy) || Dy < 0) {
+                pipe.getX();
+            }
         }
         return true;
     }

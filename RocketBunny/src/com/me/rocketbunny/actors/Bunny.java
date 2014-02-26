@@ -7,14 +7,13 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.me.rocketbunny.GV;
 
 public class Bunny extends Actor {
     final float ACCELERATION_INCREMENT = 0.5f;
     final float JUMP_ACCELERATION = -15;
     final float PIPE_SPEED = -20;
     Texture bunnyTexture;
-    Sprite bunny;
+    public Sprite bunny;
     float acceleration = 0;
 
     public Bunny() {
@@ -27,7 +26,7 @@ public class Bunny extends Actor {
         // setRegion(this.bunny);
         // setOrigin(bunny.getWidth() / 2, bunny.getHeight() / 2);
         this.bunny.setScale(3);
-        setBounds(0, 0, GV.screen_width, GV.screen_height);
+        // setBounds(0, 0, GV.screen_width, GV.screen_height);
     }
 
     @Override

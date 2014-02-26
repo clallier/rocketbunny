@@ -7,15 +7,16 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 
 public class PipeCenter extends Sprite {
 	Texture center;
-	
+
 	public PipeCenter() {
 		super();
-		center = new Texture(Gdx.files.internal("data/pipe_center.png"));
-		center.setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
+		this.center = new Texture(Gdx.files.internal("data/pipe_center.png"));
+		this.center.setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
 
-		setRegion(center);
-		setSize(center.getWidth(), center.getHeight());
-		setOrigin(center.getWidth() / 2, center.getHeight() / 2);
+		setRegion(this.center);
+		setSize(this.center.getWidth(), this.center.getHeight());
+		setOrigin(this.center.getWidth() / 2, this.center.getHeight() / 2);
 		setScale(2);
+
 	}
 }

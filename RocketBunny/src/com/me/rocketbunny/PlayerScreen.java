@@ -9,14 +9,14 @@ import com.me.rocketbunny.actors.PipeCreator;
 public class PlayerScreen extends RocketBunnyScreen {
 
     PipeCreator piper;
-    Bunny bunny;
+    public Bunny bunny;
     int pipe_countdown = 0;
 
     public PlayerScreen() {
         super();
 
         this.bunny = new Bunny();
-        this.bunny.addListener(new ClickListener() {
+        this.stage.addCaptureListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 PlayerScreen.this.bunny.jump();
@@ -26,6 +26,7 @@ public class PlayerScreen extends RocketBunnyScreen {
 
 
         this.stage.addActor(this.bunny);
+        GV.screen = this;
 
 
     }
@@ -35,7 +36,6 @@ public class PlayerScreen extends RocketBunnyScreen {
         super.render(delta);
         if (this.pipe_countdown == 0) {
             this.piper = new PipeCreator();
-            this.piper.bunny = this.bunny;
             this.stage.addActor(this.piper);
             this.pipe_countdown = GV.PIPE_FREQUENCY;
         }

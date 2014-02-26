@@ -7,5 +7,6 @@ public class GV {
 	public static int screen_height = 720;
     public static int PIPE_SPEED = -5;
     public static int PIPE_FREQUENCY = 100;
+    public static PlayerScreen screen;
 
 }
