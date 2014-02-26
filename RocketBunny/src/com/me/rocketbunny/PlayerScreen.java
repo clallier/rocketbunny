@@ -16,7 +16,7 @@ public class PlayerScreen extends RocketBunnyScreen {
         super(game);
 
         this.bunny = new Bunny();
-        this.stage.addCaptureListener(new ClickListener() {
+        this.bunny.addCaptureListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 PlayerScreen.this.bunny.jump();

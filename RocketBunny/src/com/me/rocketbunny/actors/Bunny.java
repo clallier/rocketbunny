@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.me.rocketbunny.GV;
 
 public class Bunny extends Actor {
     final float ACCELERATION_INCREMENT = 0.3f;
@@ -25,7 +26,7 @@ public class Bunny extends Actor {
         // setRegion(this.bunny);
         // setOrigin(bunny.getWidth() / 2, bunny.getHeight() / 2);
         this.bunny.setScale(3);
-        // setBounds(0, 0, GV.screen_width, GV.screen_height);
+        setBounds(0, 0, GV.screen_width, GV.screen_height);
     }
 
     @Override
