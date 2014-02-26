@@ -18,19 +18,19 @@ public class RocketBunny extends Game {
 	}
 	
 	public void gotoPlayerScreen() {
-		//screen = new PlayerScreen(this);
+		screen = new PlayerScreen(this);
 		setScreen(screen);
 	}
 	
 	public void gotoScoreScreen() {
-		//screen = new ScoreScreen(this);
+		screen = new ScoreScreen(this);
 		setScreen(screen);
 	}
 	
 	
 	@Override
 	public void resume() {
-		screen.resume();
+		this.screen.resume();
 	}
 
 }

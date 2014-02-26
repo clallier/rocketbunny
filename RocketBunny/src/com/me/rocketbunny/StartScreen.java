@@ -20,9 +20,10 @@ public class StartScreen extends RocketBunnyScreen {
 		titleTexture.setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
 		
 		titleImage = new Image(titleTexture);
-		titleImage.setScale(8);
+		titleImage.setScale(6);
 		titleImage.setOrigin(titleTexture.getWidth()/2, titleTexture.getHeight()/2);
 		titleImage.setPosition(GV.screen_width/2, GV.screen_height/2);
+		//titleImage.setBounds(0, 0, GV.screen_width, GV.screen_height);
 		titleImage.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
