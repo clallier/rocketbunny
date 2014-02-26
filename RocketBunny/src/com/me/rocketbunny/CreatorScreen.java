@@ -9,8 +9,8 @@ public class CreatorScreen extends RocketBunnyScreen {
 
 	PipeCreator piper;
 
-	public CreatorScreen() {
-		super();
+	public CreatorScreen(RocketBunny game) {
+		super(game);
 		this.piper = new PipeCreator();
 		this.piper.addListener(new ClickListener() {
 			@Override

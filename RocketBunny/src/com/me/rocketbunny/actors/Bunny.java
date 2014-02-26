@@ -18,8 +18,8 @@ public class Bunny extends Actor {
 
     public Bunny() {
         super();
-        this.bunnyTexture = new Texture(Gdx.files.internal("data/bunny1.png"));
-        this.bunnyTexture.setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
+        this.bunnyTexture = new Texture(Gdx.files.internal("data/bunny.png"));
+        //this.bunnyTexture.setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
 
         this.bunny = new Sprite(this.bunnyTexture);
         this.bunny.setPosition(100, 100);

@@ -10,10 +10,13 @@ import com.badlogic.gdx.utils.Scaling;
 public class RocketBunnyScreen implements Screen {
 
 	Stage stage;
+	RocketBunny game;
 	
-	public RocketBunnyScreen() {
+	public RocketBunnyScreen(RocketBunny game) {
+		this.game = game;
 		stage = new Stage();
 		Gdx.input.setInputProcessor(stage);
+		
 	}
 
 	@Override

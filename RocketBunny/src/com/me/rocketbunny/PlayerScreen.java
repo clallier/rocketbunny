@@ -12,8 +12,8 @@ public class PlayerScreen extends RocketBunnyScreen {
     public Bunny bunny;
     int pipe_countdown = 0;
 
-    public PlayerScreen() {
-        super();
+    public PlayerScreen(RocketBunny game) {
+        super(game);
 
         this.bunny = new Bunny();
         this.stage.addCaptureListener(new ClickListener() {
